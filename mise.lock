@@ -217,6 +217,9 @@ url = "https://nodejs.org/dist/v24.17.0/node-v24.17.0-win-x64.zip"
 version = "43.231.1"
 backend = "npm:renovate"
 
+[tools."npm:renovate".options]
+trust_policy_excludes = '["@yarnpkg/libzip@3.2.2"]'
+
 [[tools."pipx:commitizen"]]
 version = "4.16.3"
 backend = "pipx:commitizen"
