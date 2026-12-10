@@ -23,6 +23,9 @@
   automerge: true,
   automergeType: "pr",
   automergeStrategy: "squash",
+  // Run `go mod tidy` after Go module updates so that go.sum stays consistent;
+  // without it the go-mod-tidy pre-commit hook fails on Renovate's Go PRs.
+  postUpdateOptions: ["gomodTidy"],
   // Periodically refresh lockfiles (incl. mise.lock) even when no dependency
   // version constraint changes. Requires "mise" in allowedUnsafeExecutions on
   // the runner (set via RENOVATE_ALLOWED_UNSAFE_EXECUTIONS in renovate.yaml).
