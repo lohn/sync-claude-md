@@ -14,8 +14,10 @@
   labels: ["dependencies"],
   rangeStrategy: "replace",
   configMigration: true,
-  dependencyDashboard: true,
-  dependencyDashboardTitle: "Renovate Dependency Dashboard",
+  dependencyDashboard: {
+    enabled: true,
+    title: "Renovate Dependency Dashboard"
+  },
   semanticCommitType: "chore",
   semanticCommitScope: "deps",
   minimumReleaseAge: "3 days",
