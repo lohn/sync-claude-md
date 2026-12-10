@@ -2,21 +2,6 @@
   "name": "sync-claude-md",
   "version": "1.0.1",
   "description": "Sync CLAUDE.md with AGENTS.md for AI coding agents",
-  "main": "bin/sync-claude-md",
-  "bin": {
-    "sync-claude-md": "bin/sync-claude-md.js"
-  },
-  "optionalDependencies": {
-    "@sync-claude-md/cli-darwin-arm64": "1.0.1",
-    "@sync-claude-md/cli-darwin-x64": "1.0.1",
-    "@sync-claude-md/cli-linux-arm64": "1.0.1",
-    "@sync-claude-md/cli-linux-x64": "1.0.1",
-    "@sync-claude-md/cli-win32-arm64": "1.0.1",
-    "@sync-claude-md/cli-win32-x64": "1.0.1"
-  },
-  "files": [
-    "bin/sync-claude-md"
-  ],
   "keywords": [
     "claude",
     "agents",
@@ -28,12 +13,27 @@
     "gemini-cli",
     "gemini-code-assist"
   ],
-  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lohn/sync-claude-md.git"
   },
+  "license": "MIT",
   "author": "lohn",
+  "main": "bin/sync-claude-md",
+  "bin": {
+    "sync-claude-md": "bin/sync-claude-md.js"
+  },
+  "files": [
+    "bin/sync-claude-md"
+  ],
+  "optionalDependencies": {
+    "@sync-claude-md/cli-darwin-arm64": "1.0.1",
+    "@sync-claude-md/cli-darwin-x64": "1.0.1",
+    "@sync-claude-md/cli-linux-arm64": "1.0.1",
+    "@sync-claude-md/cli-linux-x64": "1.0.1",
+    "@sync-claude-md/cli-win32-arm64": "1.0.1",
+    "@sync-claude-md/cli-win32-x64": "1.0.1"
+  },
   "publishConfig": {
     "provenance": true
   }
