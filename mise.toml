@@ -1,16 +1,16 @@
 [tools]
 actionlint = "1.7.12"
-dprint = "0.54.0"
-go = "1.26.4"
-golangci-lint = "2.12.2"
-goreleaser = "2.18.2"
-node = "24.22.3"
+dprint = "0.66.2"
+go = "1.27.4"
+golangci-lint = "2.15.0"
+goreleaser = "2.20.5"
+node = "24.24.0"
 # @yarnpkg/libzip@3.2.2 (a renovate dependency) was republished by hand without provenance
 # (yarnpkg/berry#6910, #7182). Drop the exclusion once an attested release exists.
-"npm:renovate" = { version = "43.231.1", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
-"pipx:commitizen" = "4.16.3"
-prek = "0.4.5"
-uv = "0.13.4"
+"npm:renovate" = { version = "43.288.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
+"pipx:commitizen" = "4.20.1"
+prek = "0.6.0"
+uv = "0.13.13"
 
 [settings]
 minimum_release_age = "3d"
