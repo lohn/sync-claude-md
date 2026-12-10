@@ -1,75 +1,87 @@
 {
-  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
-    'config:recommended',
-    'github>kachick/renovate-config-dprint#1.4.0',
-    'helpers:pinGitHubActionDigestsToSemver',
-    ':semanticCommits',
-    ':semanticCommitTypeAll(chore)',
-    ':dependencyDashboard',
-    ':timezone(Asia/Tokyo)',
+    "config:recommended",
+    "github>kachick/renovate-config-dprint#1.4.0",
+    "helpers:pinGitHubActionDigestsToSemver",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(chore)",
+    ":dependencyDashboard",
+    ":timezone(Asia/Tokyo)"
   ],
   prConcurrentLimit: 10,
   prHourlyLimit: 0,
-  labels: [
-    'dependencies',
-  ],
-  rangeStrategy: 'replace',
+  labels: ["dependencies"],
+  rangeStrategy: "replace",
   configMigration: true,
   dependencyDashboard: {
     enabled: true,
-    title: 'Renovate Dependency Dashboard',
+    title: "Renovate Dependency Dashboard"
   },
-  semanticCommitType: 'chore',
-  semanticCommitScope: 'deps',
-  minimumReleaseAge: '3 days',
-  internalChecksFilter: 'strict',
+  semanticCommitType: "chore",
+  semanticCommitScope: "deps",
+  minimumReleaseAge: "3 days",
+  internalChecksFilter: "strict",
   automerge: true,
-  automergeType: 'pr',
-  automergeStrategy: 'squash',
-  postUpdateOptions: [
-    'gomodTidy',
-  ],
+  automergeType: "pr",
+  automergeStrategy: "squash",
+  // Run `go mod tidy` after Go module updates so that go.sum stays consistent;
+  // without it the go-mod-tidy pre-commit hook fails on Renovate's Go PRs.
+  postUpdateOptions: ["gomodTidy"],
+  // Periodically refresh lockfiles (incl. mise.lock) even when no dependency
+  // version constraint changes. Requires "mise" in allowedUnsafeExecutions on
+  // the runner (set via RENOVATE_ALLOWED_UNSAFE_EXECUTIONS in renovate.yaml).
   lockFileMaintenance: {
-    enabled: true,
+    enabled: true
   },
-  'pre-commit': {
-    enabled: true,
+  // The pre-commit manager is disabled by default; enable it so that the
+  // `rev:` of third-party hook repos in .pre-commit-config.yaml is updated.
+  "pre-commit": {
+    enabled: true
   },
   packageRules: [
+    // ---- GitHub Actions: group multiple updates, but keep single-update PR titles dependency-specific ----
     {
-      matchManagers: [
-        'github-actions',
-      ],
-      groupName: 'github-actions',
+      matchManagers: ["github-actions"],
+      groupName: "github-actions",
+      // groupSingleUpdates: false is required for commitMessageTopic above to
+      // actually take effect for single-dependency updates. Renovate's default
+      // (true) applies the group's commitMessageTopic ("github-actions") even
+      // when only one dependency is in the branch, which produces a nonsensical
+      // "update github-actions to v7" title for what is really a single
+      // dependency bump.
       groupSingleUpdates: false,
-      commitMessageTopic: '{{depName}}',
+      commitMessageTopic: "{{depName}}",
       group: {
-        commitMessageTopic: 'github-actions',
+        commitMessageTopic: "github-actions"
       },
-      semanticCommitType: 'ci',
-      semanticCommitScope: 'deps',
-      versioning: 'semver',
+      semanticCommitType: "ci",
+      semanticCommitScope: "deps",
+      versioning: "semver"
     },
+    // ---- mise + pre-commit + dprint plugins: low-risk dev tooling, grouped together (single-update PR titles stay dependency-specific) ----
+    // dprint plugin updates come from the github>kachick/renovate-config-dprint
+    // preset, which detects them via custom (regex) managers. This repo defines
+    // no other custom managers, so "custom.regex" matches dprint plugins only.
     {
-      matchManagers: [
-        'mise',
-        'pre-commit',
-        'custom.regex',
-      ],
-      groupName: 'dev tools',
+      matchManagers: ["mise", "pre-commit", "custom.regex"],
+      groupName: "dev tools",
+      // See the github-actions rule above for why groupSingleUpdates: false is needed.
       groupSingleUpdates: false,
-      commitMessageTopic: '{{depName}}',
+      commitMessageTopic: "{{depName}}",
       group: {
-        commitMessageTopic: 'dev tools',
-      },
+        commitMessageTopic: "dev tools"
+      }
     },
+    // ---- mise: keep mise.lock fresh for in-range updates too ----
+    // update-lockfile = bump the locked version in mise.lock when a newer
+    // version still satisfies the mise.toml constraint (e.g. node "24"), without
+    // editing mise.toml. Out-of-range (major) updates fall back to "replace".
+    // Renovate updates mise.lock natively (no postUpgradeTasks needed).
     {
-      matchManagers: [
-        'mise',
-      ],
-      rangeStrategy: 'update-lockfile',
-    },
+      matchManagers: ["mise"],
+      rangeStrategy: "update-lockfile"
+    }
   ],
-  customManagers: [],
+  customManagers: []
 }
