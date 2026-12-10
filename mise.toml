@@ -3,7 +3,7 @@ actionlint = "1.7.12"
 dprint = "0.54.0"
 go = "1.26.4"
 golangci-lint = "2.12.2"
-goreleaser = "2.16.0"
+goreleaser = "2.18.2"
 node = "24.17.0"
 # @yarnpkg/libzip@3.2.2 (a renovate dependency) was republished by hand without provenance
 # (yarnpkg/berry#6910, #7182). Drop the exclusion once an attested release exists.
