@@ -27,7 +27,7 @@ jobs:
       # https://github.com/marketplace/actions/sticky-pull-request-comment
       - name: Post PR comment
         if: always() && steps.check.outcome == 'failure'
-        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: pr-title
           message: |
@@ -50,7 +50,7 @@ jobs:
       # https://github.com/marketplace/actions/sticky-pull-request-comment
       - name: Delete PR comment on success
         if: steps.check.outcome == 'success'
-        uses: marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c # v4.0.0
+        uses: marocchino/sticky-pull-request-comment@c3e6139e1aa911ef0265c0fbefdcf036f68acdfe # v4.0.2
         with:
           header: pr-title
           delete: true
