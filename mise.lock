@@ -242,14 +242,14 @@ checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37d
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
 [[tools."npm:renovate"]]
-version = "45.43.2"
+version = "45.44.0"
 backend = "npm:renovate"
 
 [tools."npm:renovate".options]
 trust_policy_excludes = '["@yarnpkg/libzip@3.2.2"]'
 
 [[tools."pipx:commitizen"]]
-version = "4.20.1"
+version = "4.20.2"
 backend = "pipx:commitizen"
 
 [[tools.prek]]
