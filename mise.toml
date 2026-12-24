@@ -7,8 +7,8 @@ goreleaser = "2.20.6"
 node = "26.15.1"
 # @yarnpkg/libzip@3.2.2 (a renovate dependency) was republished by hand without provenance
 # (yarnpkg/berry#6910, #7182). Drop the exclusion once an attested release exists.
-"npm:renovate" = { version = "45.44.0", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
-"pipx:commitizen" = "4.20.2"
+"npm:renovate" = { version = "45.44.5", trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
+"pipx:commitizen" = "4.20.5"
 prek = "0.6.1"
 uv = "0.14.0"
 
