@@ -44,13 +44,13 @@ archives:
     ids:
       - sync-claude-md
     formats: [binary]
-    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    name_template: '{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}'
 
 checksum:
-  name_template: "checksums.txt"
+  name_template: 'checksums.txt'
 
 snapshot:
-  version_template: "{{ incpatch .Version }}-next"
+  version_template: '{{ incpatch .Version }}-next'
 
 # The release body is supplied from CHANGELOG.md via goreleaser's --release-notes
 # flag (see the workflow). The changelog pipe must stay enabled: when disabled,
@@ -58,7 +58,7 @@ snapshot:
 # body. Generation is filtered to nothing here since --release-notes overrides it.
 changelog:
   filters:
-    exclude: [".*"]
+    exclude: ['.*']
 
 # release-please manages versioning, the release PR and the tag; goreleaser
 # owns the GitHub Release. It is created as a draft so every artifact is

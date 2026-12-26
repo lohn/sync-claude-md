@@ -2,7 +2,7 @@ name: Release
 
 on:
   push:
-    tags: ["v*"]
+    tags: ['v*']
 
 permissions: {}
 
@@ -31,7 +31,7 @@ jobs:
         uses: $/.github/actions/init-tools
         with:
           cache-key: release
-          cache: "false"
+          cache: 'false'
 
       # https://github.com/marketplace/actions/create-github-app-token
       - name: Generate GitHub App token
@@ -89,7 +89,7 @@ jobs:
         uses: $/.github/actions/init-tools
         with:
           cache-key: release
-          cache: "false"
+          cache: 'false'
 
       - name: Download raw binaries from the release
         env:
@@ -160,7 +160,7 @@ jobs:
         uses: $/.github/actions/init-tools
         with:
           cache-key: release
-          cache: "false"
+          cache: 'false'
 
       - name: Download raw binaries from the release
         env:

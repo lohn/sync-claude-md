@@ -1,13 +1,31 @@
 {
-  "json": {
-    "trailingCommas": "never"
+  "$schema": "https://dprint.dev/schemas/v0.json",
+  "lineWidth": 120,
+  "indentWidth": 2,
+  "useTabs": false,
+  "newLineKind": "lf",
+  "markdown": {
+    "textWrap": "maintain"
+  },
+  "yaml": {
+    "quotes": "preferSingle"
+  },
+  "toml": {
+    "quoteStyle": "preferSingle",
+    "comment.forceLeadingSpace": false
   },
   "biome": {
     "indentStyle": "space",
     "javascript.quoteStyle": "single"
   },
   "excludes": [
-    "CHANGELOG.md"
+    "**/node_modules",
+    "mise.lock",
+    ".mise/locks",
+    "CHANGELOG.md",
+    // release-please writes these with double quotes, and nothing formats its pull request.
+    "pyproject.toml",
+    "pypi/pyproject.toml"
   ],
   "plugins": [
     "npm:@dprint/json@0.28.3",

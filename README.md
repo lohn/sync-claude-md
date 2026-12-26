@@ -145,7 +145,7 @@ repos:
     rev: v1.0.1
     hooks:
       - id: sync-claude-md
-        args: ["--stage"]
+        args: ['--stage']
 ```
 
 <!-- x-release-please-end -->

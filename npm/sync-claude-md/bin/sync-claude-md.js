@@ -28,17 +28,14 @@ if (!pkg) {
   process.exit(1);
 }
 
-const binaryName =
-  platform === 'win32' ? 'sync-claude-md.exe' : 'sync-claude-md';
+const binaryName = platform === 'win32' ? 'sync-claude-md.exe' : 'sync-claude-md';
 
 let binaryPath;
 try {
   binaryPath = require.resolve(path.join(pkg, binaryName));
 } catch (e) {
   console.error(`Error: Could not find binary for ${pkg}.`);
-  console.error(
-    'Your platform may not be supported. Please install sync-claude-md manually:',
-  );
+  console.error('Your platform may not be supported. Please install sync-claude-md manually:');
   console.error('  https://github.com/lohn/sync-claude-md/releases');
   process.exit(1);
 }
