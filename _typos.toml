@@ -1,0 +1,3 @@
+[default.extend-words]
+# jactionlint was renamed to arbitre in 3.0.0.
+arbitre = 'arbitre'
