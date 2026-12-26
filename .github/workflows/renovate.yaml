@@ -38,6 +38,7 @@ jobs:
   renovate:
     name: Run Renovate
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       # https://github.com/marketplace/actions/checkout
       - name: Checkout repository
@@ -93,8 +94,6 @@ jobs:
           RENOVATE_PLATFORM: github
           RENOVATE_AUTODISCOVER: "false"
           RENOVATE_CONFIG_FILE: .github/renovate.json5
-          RENOVATE_CONFIG: >-
-            {"secrets":{"GH_TOKEN":"${{ steps.generate-token.outputs.token }}"},"customEnvVariables":{"GH_TOKEN":"{{ secrets.GH_TOKEN }}"}}
           RENOVATE_GIT_AUTHOR: ${{ steps.app-identity.outputs.git-author }}
           RENOVATE_USERNAME: ${{ steps.app-identity.outputs.user-login }}
           RENOVATE_BINARY_SOURCE: global

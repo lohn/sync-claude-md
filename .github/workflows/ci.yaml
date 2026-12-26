@@ -5,9 +5,17 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       # https://github.com/marketplace/actions/checkout
       - name: Checkout repository
@@ -29,6 +37,7 @@ jobs:
 
   pre-commit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       # A shallow depth derived from the PR commit count cannot reach
       # base.sha once the base branch advances past the PR's merge base,

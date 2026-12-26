@@ -4,8 +4,7 @@ on:
   pull_request:
     types: [opened, edited, reopened]
 
-permissions:
-  pull-requests: write
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.number }}
@@ -15,6 +14,9 @@ jobs:
   pr-title:
     name: PR title check
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
     steps:
       - name: Check PR title
         id: check
