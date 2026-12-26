@@ -5,11 +5,11 @@ inputs:
   cache-key:
     description: Extra suffix for the mise cache key, used to isolate caches per workflow.
     required: false
-    default: ""
+    default: ''
   cache:
     description: Whether to restore and save the mise cache. Releases turn it off so that a poisoned cache cannot reach the artifacts.
     required: false
-    default: "true"
+    default: 'true'
 
 runs:
   using: composite

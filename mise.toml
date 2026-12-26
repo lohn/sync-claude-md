@@ -1,25 +1,25 @@
-min_version = "2026.12.6"
+min_version = '2026.12.6'
 
 [tools]
-dprint = "0.67.2"
-go = "1.27.5"
-golangci-lint = "2.16.0"
-goreleaser = "2.20.7"
-jactionlint = "2.7.2"
-node = "26.15.1"
+dprint = '0.67.2'
+go = '1.27.5'
+golangci-lint = '2.16.0'
+goreleaser = '2.20.7'
+jactionlint = '2.7.2'
+node = '26.15.1'
 # @yarnpkg/libzip@3.2.2 (a renovate dependency) was republished by hand without provenance
 # (yarnpkg/berry#6910, #7182). Drop the exclusion once an attested release exists.
-"npm:renovate" = { version = "45.49.3", allow_builds = ["re2"], trust_policy_excludes = ["@yarnpkg/libzip@3.2.2"] }
-"pipx:commitizen" = "4.21.0"
-prek = "0.6.2"
-shellcheck = "0.12.0"
-typos = "1.53.0"
-uv = "0.14.0"
-zizmor = "1.33.1"
+"npm:renovate" = { version = '45.49.3', allow_builds = ['re2'], trust_policy_excludes = ['@yarnpkg/libzip@3.2.2'] }
+"pipx:commitizen" = '4.21.0'
+prek = '0.6.2'
+shellcheck = '0.12.0'
+typos = '1.53.0'
+uv = '0.14.0'
+zizmor = '1.33.1'
 
 [settings]
-minimum_release_age = "3d"
+minimum_release_age = '3d'
 lockfile = true
 
 [hooks]
-postinstall = { task = "postinstall" }
+postinstall = { task = 'postinstall' }
