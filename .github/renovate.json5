@@ -32,6 +32,14 @@
     enabled: true
   },
   packageRules: [
+    {
+      // PRs that change adjacent lines of mise.toml conflict, so update the development tools together.
+      // Go and Node.js can change what is built or how it runs, so they stay separate.
+      matchManagers: ["mise"],
+      matchUpdateTypes: ["minor", "patch"],
+      matchDepNames: ["!go", "!node"],
+      groupName: "mise tools"
+    },
     // ---- mise: keep mise.lock fresh for in-range updates too ----
     // update-lockfile = bump the locked version in mise.lock when a newer
     // version still satisfies the mise.toml constraint (e.g. node "24"), without
