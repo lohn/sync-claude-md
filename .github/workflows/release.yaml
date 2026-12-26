@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   goreleaser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: write
@@ -23,11 +23,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - name: Initialize tools
-        uses: ./.github/actions/init-tools
+        uses: $/.github/actions/init-tools
         with:
           cache-key: release
           cache: "false"
@@ -70,7 +71,7 @@ jobs:
 
   npm-publish:
     needs: goreleaser
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     environment: release
     permissions:
@@ -81,10 +82,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.ref_name }}
 
       - name: Initialize tools
-        uses: ./.github/actions/init-tools
+        uses: $/.github/actions/init-tools
         with:
           cache-key: release
           cache: "false"
@@ -112,7 +114,7 @@ jobs:
           install -m755 dist-bin/sync-claude-md_windows_amd64.exe npm/@sync-claude-md/cli-win32-x64/sync-claude-md.exe
 
       - name: Copy README into the meta package
-        uses: ./.github/actions/copy-readme
+        uses: $/.github/actions/copy-readme
         with:
           dest: npm/sync-claude-md/README.md
           tag: ${{ github.ref_name }}
@@ -140,7 +142,7 @@ jobs:
 
   pypi-publish:
     needs: goreleaser
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     environment: release
     permissions:
@@ -151,10 +153,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           ref: ${{ github.ref_name }}
 
       - name: Initialize tools
-        uses: ./.github/actions/init-tools
+        uses: $/.github/actions/init-tools
         with:
           cache-key: release
           cache: "false"
@@ -171,7 +174,7 @@ jobs:
             --pattern 'sync-claude-md_windows_*'
 
       - name: Copy README into pypi
-        uses: ./.github/actions/copy-readme
+        uses: $/.github/actions/copy-readme
         with:
           dest: pypi/README.md
           tag: ${{ github.ref_name }}
@@ -207,7 +210,7 @@ jobs:
 
   finalize-release:
     needs: [goreleaser, npm-publish, pypi-publish]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: write
@@ -239,7 +242,7 @@ jobs:
   cleanup-failed-release:
     needs: [goreleaser, npm-publish, pypi-publish, finalize-release]
     if: ${{ always() && contains(needs.*.result, 'failure') }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: write

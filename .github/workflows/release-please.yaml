@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   release-please:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: write
@@ -33,6 +33,8 @@ jobs:
       # https://github.com/marketplace/actions/checkout
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # After a release PR is merged the manifest version has no tag yet. Pushing
       # the tag with the app token (not GITHUB_TOKEN) triggers the Release
