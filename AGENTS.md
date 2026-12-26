@@ -66,6 +66,21 @@ prek run          # against staged files
 
 `golangci-lint run` / `golangci-lint fmt` are still handy while iterating.
 
+## Dependency updates
+
+Renovate opens the update PRs. When you add or replace a dependency, decide
+whether its updates are grouped, and change `packageRules` in
+[.github/renovate.json5](./.github/renovate.json5) in the same PR if needed.
+
+- **Tools in `mise.toml`**: minor and patch updates go into the `mise tools`
+  group by default, because separate PRs change adjacent lines and conflict.
+  Exclude a tool (`"!<name>"` in `matchDepNames`) if it can change what is
+  built or how it runs, as `go` and `node` do.
+- **Versions that must match across files**: give them their own group, placed
+  after the general rules so that it takes precedence.
+- **Everything else**, including major updates: leave it ungrouped, so that one
+  problematic update does not hold back the others.
+
 ## Conventions
 
 - **Commit messages and PR titles must follow [Conventional Commits](https://www.conventionalcommits.org/)**
