@@ -6,6 +6,10 @@ inputs:
     description: Extra suffix for the mise cache key, used to isolate caches per workflow.
     required: false
     default: ""
+  cache:
+    description: Whether to restore and save the mise cache. Releases turn it off so that a poisoned cache cannot reach the artifacts.
+    required: false
+    default: "true"
 
 runs:
   using: composite
@@ -14,4 +18,5 @@ runs:
     - name: Set up mise
       uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
       with:
+        cache: ${{ inputs.cache }}
         cache_key_prefix: mise-${{ inputs.cache-key }}

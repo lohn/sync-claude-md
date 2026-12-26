@@ -6,9 +6,14 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   goreleaser:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write
       id-token: write
@@ -25,6 +30,7 @@ jobs:
         uses: ./.github/actions/init-tools
         with:
           cache-key: release
+          cache: "false"
 
       # https://github.com/marketplace/actions/create-github-app-token
       - name: Generate GitHub App token
@@ -33,6 +39,7 @@ jobs:
         with:
           client-id: ${{ secrets.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
 
       # Use the section for this version from CHANGELOG.md as the release notes,
       # so the GitHub Release matches CHANGELOG.md. release-please puts the newest
@@ -64,6 +71,7 @@ jobs:
   npm-publish:
     needs: goreleaser
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: release
     permissions:
       contents: write
@@ -79,6 +87,7 @@ jobs:
         uses: ./.github/actions/init-tools
         with:
           cache-key: release
+          cache: "false"
 
       - name: Download raw binaries from the release
         env:
@@ -132,6 +141,7 @@ jobs:
   pypi-publish:
     needs: goreleaser
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     environment: release
     permissions:
       contents: write
@@ -147,6 +157,7 @@ jobs:
         uses: ./.github/actions/init-tools
         with:
           cache-key: release
+          cache: "false"
 
       - name: Download raw binaries from the release
         env:
@@ -197,6 +208,7 @@ jobs:
   finalize-release:
     needs: [goreleaser, npm-publish, pypi-publish]
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
@@ -207,6 +219,7 @@ jobs:
         with:
           client-id: ${{ secrets.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
 
       # All artifacts are attached to the draft by now; publishing locks the
       # release (immutable) with everything in place.
@@ -227,6 +240,7 @@ jobs:
     needs: [goreleaser, npm-publish, pypi-publish, finalize-release]
     if: ${{ always() && contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:
@@ -237,6 +251,7 @@ jobs:
         with:
           client-id: ${{ secrets.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_APP_PRIVATE_KEY }}
+          permission-contents: write
 
       - name: Roll back or tombstone the failed release
         env:

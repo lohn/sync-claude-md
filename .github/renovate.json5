@@ -8,6 +8,8 @@
     ":dependencyDashboard",
     ":timezone(Asia/Tokyo)"
   ],
+  // Moving to arbitre needs verification first. Until then, do not propose replacing jactionlint.
+  ignorePresets: ["replacements:jactionlint-to-arbitre"],
   prConcurrentLimit: 10,
   prHourlyLimit: 0,
   labels: ["dependencies"],
@@ -70,6 +72,16 @@
     {
       matchManagers: ["mise"],
       rangeStrategy: "update-lockfile"
+    },
+    {
+      // v3 renamed jactionlint to arbitre, so neither mise nor pre-commit can use it under this name.
+      matchPackageNames: ["jdx/jactionlint"],
+      allowedVersions: "<3.0.0"
+    },
+    {
+      matchManagers: ["mise"],
+      matchPackageNames: ["jdx/jactionlint"],
+      extractVersion: "^v(?<version>.+)$"
     }
   ],
   customManagers: []
