@@ -5,7 +5,6 @@
     "github>kachick/renovate-config-dprint#1.4.0",
     "helpers:pinGitHubActionDigestsToSemver",
     ":semanticCommits",
-    ":semanticCommitTypeAll(chore)",
     ":dependencyDashboard",
     ":timezone(Asia/Tokyo)"
   ],
@@ -18,8 +17,6 @@
     enabled: true,
     title: "Renovate Dependency Dashboard"
   },
-  semanticCommitType: "chore",
-  semanticCommitScope: "deps",
   minimumReleaseAge: "3 days",
   internalChecksFilter: "strict",
   automerge: true,
@@ -49,8 +46,6 @@
       group: {
         commitMessageTopic: "github-actions"
       },
-      semanticCommitType: "ci",
-      semanticCommitScope: "deps",
       versioning: "semver"
     },
     // ---- mise + pre-commit + dprint plugins: low-risk dev tooling, grouped together (single-update PR titles stay dependency-specific) ----
