@@ -52,6 +52,14 @@ jobs:
         with:
           client-id: ${{ secrets.RENOVATE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RENOVATE_BOT_APP_PRIVATE_KEY }}
+          permission-administration: read
+          permission-checks: write
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+          permission-statuses: write
+          permission-vulnerability-alerts: read
+          permission-workflows: write
 
       - name: Resolve GitHub App identity
         id: app-identity
@@ -90,8 +98,5 @@ jobs:
           RENOVATE_GIT_AUTHOR: ${{ steps.app-identity.outputs.git-author }}
           RENOVATE_USERNAME: ${{ steps.app-identity.outputs.user-login }}
           RENOVATE_BINARY_SOURCE: global
-          # Allow Renovate to run `mise lock` (and `mise trust`) natively when
-          # updating mise.lock files. Replaces the old postUpgradeTasks approach.
-          RENOVATE_ALLOWED_UNSAFE_EXECUTIONS: '["mise"]'
         # language=bash
         run: renovate
