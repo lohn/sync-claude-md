@@ -1,6 +1,6 @@
 # sync-claude-md
 
-[![CI](https://github.com/lohn/sync-claude-md/actions/workflows/ci.yaml/badge.svg)](https://github.com/lohn/sync-claude-md/actions/workflows/ci.yaml)
+[![Check](https://github.com/lohn/sync-claude-md/actions/workflows/check.yaml/badge.svg)](https://github.com/lohn/sync-claude-md/actions/workflows/check.yaml)
 [![Go Report Card](https://goreportcard.com/badge/github.com/lohn/sync-claude-md)](https://goreportcard.com/report/github.com/lohn/sync-claude-md)
 [![npm](https://img.shields.io/npm/v/sync-claude-md.svg)](https://www.npmjs.com/package/sync-claude-md)
 [![PyPI](https://img.shields.io/pypi/v/sync-claude-md.svg)](https://pypi.org/project/sync-claude-md/)

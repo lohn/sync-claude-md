@@ -44,6 +44,32 @@ repos:
         language: unsupported
         pass_filenames: true
 
+      - id: shellcheck
+        name: shellcheck
+        stages: [pre-commit]
+        description: Lint shell scripts with ShellCheck
+        entry: shellcheck
+        language: unsupported
+        types: [shell]
+
+      - id: typos
+        name: typos
+        stages: [pre-commit]
+        description: Check spelling with typos
+        entry: typos --force-exclude
+        language: unsupported
+        types: [text]
+
+      - id: zizmor
+        name: zizmor
+        stages: [pre-commit]
+        description: Audit GitHub Actions workflows for security issues with zizmor
+        entry: zizmor --no-progress --offline .
+        language: unsupported
+        files: '^\.github/'
+        pass_filenames: false
+        require_serial: true
+
       - id: golangci-lint-fmt
         name: golangci-lint fmt
         stages: [pre-commit]
