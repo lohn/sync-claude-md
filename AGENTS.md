@@ -76,6 +76,8 @@ whether its updates are grouped, and change `packageRules` in
   group by default, because separate PRs change adjacent lines and conflict.
   Exclude a tool (`"!<name>"` in `matchDepNames`) if it can change what is
   built or how it runs, as `go` and `node` do.
+- **Plugins in `.dprint.jsonc`**: minor and patch updates go into the
+  `dprint plugins` group for the same reason.
 - **Versions that must match across files**: give them their own group, placed
   after the general rules so that it takes precedence.
 - **Everything else**, including major updates: leave it ungrouped, so that one
