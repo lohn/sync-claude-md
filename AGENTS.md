@@ -78,6 +78,9 @@ whether its updates are grouped, and change `packageRules` in
   built or how it runs, as `go` and `node` do.
 - **Plugins in `.dprint.jsonc`**: minor and patch updates go into the
   `dprint plugins` group for the same reason.
+- **Renovate itself**: the npm package and the pre-commit hook go into the
+  `renovate` group, which is updated once a week, from Sunday noon to Monday
+  9:00 (JST), because Renovate is released almost daily.
 - **Versions that must match across files**: give them their own group, placed
   after the general rules so that it takes precedence.
 - **Everything else**, including major updates: leave it ungrouped, so that one
