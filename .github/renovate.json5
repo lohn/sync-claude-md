@@ -46,6 +46,13 @@
       matchDepNames: ["!go", "!node"],
       groupName: "mise tools"
     },
+    {
+      // Renovate is released almost daily, so update it only from Sunday noon to Monday 9:00.
+      // Its pre-commit hook has the same version numbers, so update both together, outside `mise tools`.
+      matchPackageNames: ["renovate", "renovatebot/pre-commit-hooks"],
+      groupName: "renovate",
+      schedule: ["* 12-23 * * 0", "* 0-8 * * 1"]
+    },
     // ---- mise: keep mise.lock fresh for in-range updates too ----
     // update-lockfile = bump the locked version in mise.lock when a newer
     // version still satisfies the mise.toml constraint (e.g. node "24"), without
