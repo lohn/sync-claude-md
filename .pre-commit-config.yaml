@@ -10,17 +10,17 @@ repos:
       - id: check-useless-excludes
 
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.56.2
+    rev: 7c495fc0f98b6a10acd765fc9641ee5688914736 # frozen: 45.56.2
     hooks:
       - id: renovate-config-validator
 
   - repo: https://github.com/jdx/jactionlint
-    rev: v2.7.2
+    rev: a802612e0846e690cda57bfdd3113b53cf4683a2 # frozen: v2.7.2
     hooks:
       - id: jactionlint-system
 
   - repo: https://github.com/lohn/pre-commit-mise-lock
-    rev: v0.1.0
+    rev: 04e5134b252b0cac229181e758f8f411c6cf28fe # frozen: v0.1.0
     hooks:
       - id: mise-lock
 
